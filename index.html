@@ -16,10 +16,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181b);--ink:light-dark(#16171a,#ecebe6);--soft:light-dark(#5d6068,#a3a6ad);--line:light-dark(#e3e1da,#2c2e33);--card:light-dark(#fbfaf6,#1f2024);--hl:#ffe94d;--hlink:#1c1a10;--red:light-dark(#c8302a,#ff6b5f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}.wrap{max-width:1180px;margin:0 auto}
 .scroll{overflow-x:auto}
 button{font:inherit;cursor:pointer}
 button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -32,11 +33,15 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
 .top h1{font-size:clamp(30px,4.4vw,44px)}
 .count{font-size:15px;color:var(--soft)}.count b{color:var(--ink);font-size:20px}
-.nav{display:flex;gap:6px;flex-wrap:nowrap;margin:0 0 18px;padding-bottom:4px}
+.ver{display:inline-block;margin-left:10px;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;vertical-align:middle}
+@media(min-width:900px){.cue{font-size:20px}.line{font-size:27px}.card{min-height:400px;padding:32px 40px}.btn{min-height:54px;font-size:17px}}
+@media(hover:none){.keys{display:none}}
+.word{overflow-wrap:anywhere}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
 .nav a:hover{border-color:var(--ink)}
-.chips{display:flex;gap:6px;padding-bottom:6px}
-.chip{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;font-size:15px;text-align:left}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;font-size:15px;text-align:left}
 .chip small{display:block;color:var(--soft);font-size:13px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip[aria-pressed=true] small{color:inherit;opacity:.75}
 .modes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
@@ -46,10 +51,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 .opt input{width:20px;height:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);min-height:340px;display:flex;flex-direction:column;gap:16px}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
-.cue{font-family:"PT Serif",serif;font-size:18px;color:var(--soft);border-left:3px solid var(--line);padding-left:14px}
+.cue{font-family:"PT Serif",serif;font-size:18px;color:var(--soft);border-left:3px solid var(--line);padding-left:14px;overflow-wrap:anywhere}
 .cue b{color:var(--ink);font-weight:700}
 .me{font-size:13px;color:var(--soft);letter-spacing:.02em}
-.line{font-family:"PT Serif",serif;font-size:clamp(20px,2.6vw,25px);line-height:1.45}
+.line{font-family:"PT Serif",serif;font-size:clamp(20px,2.6vw,25px);line-height:1.45;overflow-wrap:anywhere}
 .line .t{background:var(--hl);color:var(--hlink);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 4px;border-radius:2px}
 .line i{color:var(--soft);font-size:.8em}
 .hidden{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--soft);font-size:17px;background:none;width:100%}
@@ -68,9 +73,9 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 .row .note{font-size:13px;margin-top:6px}
 </style>
 <section class="band" id="trainer"><div class="wrap">
-  <div class="top"><h1>Троттер: учим роль</h1><div class="count" id="count"></div></div>
-  <nav class="nav scroll"><a href="#trainer">Тренажёр</a><a href="#today">Сегодня, 2 часа</a><a href="#plan">План до 18.12</a><a href="#tips">Приёмы</a><a href="#facts">Имена и цифры</a><a href="#ask">Уточнить у режиссёра</a></nav>
-  <div class="chips scroll" id="chips"></div>
+  <div class="top"><h1>Троттер: учим роль <span class="ver" id="ver"></span></h1><div class="count" id="count"></div></div>
+  <nav class="nav"><a href="#trainer">Тренажёр</a><a href="#today">Сегодня, 2 часа</a><a href="#plan">План до 18.12</a><a href="#tips">Приёмы</a><a href="#facts">Имена и цифры</a><a href="#ask">Уточнить у режиссёра</a></nav>
+  <div class="chips" id="chips"></div>
   <div class="modes" id="modes">
     <button class="mode" data-m="read">Читать всё</button>
     <button class="mode" data-m="hide">Подача → вспомни</button>
@@ -179,8 +184,19 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
   <p class="lead">Все вопросы решены, текст роли в тренажёре итоговый. Красные заметки у реплик напоминают, что именно вычеркнуто, чтобы не сбиться при сверке с бумажным сценарием.</p>
 </div></section>
 
+<style>
+.log{font-size:15px;color:var(--soft)}.log h2{font-size:22px;color:var(--ink)}.log ul{margin:0;padding-left:1.2em}.log li{margin:0 0 6px}.log b{color:var(--ink)}
+</style>
+<section class="band log" id="versions"><div class="wrap">
+  <h2>Версии</h2>
+  <ul id="loglist"></ul>
+</div></section>
+
 <script>
 {
+const V=[
+["1.1","6 декабря 2026","Вёрстка под iPad: без горизонтальной прокрутки, сцены сеткой, крупнее шрифт и кнопки, номер версии"],
+["1.0","6 декабря 2026","Первая версия: 9 сцен, итоговый текст роли по ответам режиссёра, план и приёмы"]];
 const B=[
 {t:"Появление",p:"стр. 7",l:[
 ["МІСІС БОЙЛ. Хочете вірте, хочете ні, але це — поліцейський. Та ще й на лижах!","Сержант Троттер з поліцейського відділку Беркширу. Хочу зняти лижі й поставити їх кудись."],
@@ -409,6 +425,8 @@ const pl=n=>{const a=n%10,b=n%100;return a===1&&b!==11?"день":a>=2&&a<=4&&(b
 $("#count").innerHTML=d>0?`До спектакля <b>${d}</b> ${pl(d)} · 18 декабря`:d===0?"Сегодня спектакль. Удачи!":"Спектакль прошёл. Браво!";
 $("#factlist").innerHTML=F.map(([a,b])=>`<div class="fact"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("");
 render();
+$("#ver").textContent="v"+V[0][0];
+$("#loglist").innerHTML=V.map(([v,d,t])=>`<li><b>v${esc(v)}</b> · ${esc(d)} — ${esc(t)}</li>`).join("");
 }
 </script>
 </body>
